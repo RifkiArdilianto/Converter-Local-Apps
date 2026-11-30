@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARDTZYY CONVERTER // Offline Space Suite</title>
+  <link id="app-favicon" rel="icon" type="image/png" href="/api/branding/logo" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Deep Space Galaxy Background & Floating Meteoroids -->
+  <div class="galaxy-bg" id="galaxy-bg" aria-hidden="true"></div>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <!-- Red Falling Meteor Cursor Canvas -->
+  <canvas id="meteor-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="/api/branding/logo" alt="Logo" id="brand-logo" class="brand-logo" />
+        <div>
+          <div class="brand-title-row">
+            <h1 id="app-title">ARDTZYY CONVERTER</h1>
+            <button id="edit-name-btn" class="edit-name-btn" title="Ganti nama, logo &amp; Start Menu">✎</button>
+          </div>
+          <p class="subtitle" id="app-subtitle">100% LOKAL &amp; OFFLINE // DATA TIDAK KELUAR DARI LAPTOP</p>
+        </div>
+      </div>
+      <div class="status-pill">
+        <span class="status-indicator"></span>
+        <span>OFFLINE ENGINE READY</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search & Category Filter -->
+  <section class="controls-bar">
+    <div class="controls-inner">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Cari tools... (contoh: jpeg to jpg, kompres pdf, gabung foto, docx)"
+          autocomplete="off"
+        />
+        <button id="clear-search" class="clear-btn hidden" title="Hapus pencarian">✕</button>
+      </div>
+      <nav class="category-pills" id="category-pills">
+        <button class="pill active" data-target="all">SEMUA TOOLS</button>
+        <button class="pill" data-target="foto-to-foto">FOTO → FOTO</button>
+        <button class="pill" data-target="foto-to-dokumen">FOTO → DOKUMEN</button>
+        <button class="pill" data-target="dokumen-to-foto">DOKUMEN → FOTO</button>
+        <button class="pill" data-target="dokumen-to-dokumen">DOKUMEN → DOKUMEN</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Main Tool Grid Container -->
+  <main class="main-content" id="tools-container"></main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p><span id="footer-app-name">ARDTZYY CONVERTER</span> &mdash; Berjalan 100% lokal &amp; offline tanpa internet. Semua file diproses di memori perangkat.</p>
+  </footer>
+
+  <!-- Conversion Modal -->
+  <div id="tool-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="modal-category">KATEGORI</span>
+          <h2 id="modal-title">Tool Title</h2>
+          <p id="modal-desc">Tool description</p>
+        </div>
+        <button id="modal-close" class="close-btn" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Drop Zone -->
+        <div id="drop-zone" class="drop-zone">
+          <input type="file" id="file-input" class="hidden" />
+          <div class="drop-icon">↑</div>
+          <p class="drop-title">Tarik &amp; Lepas File di Sini</p>
+          <p class="drop-sub" id="drop-accept-hint">atau klik untuk memilih file dari laptop</p>
+        </div>
+
+        <!-- Selected File List -->
+        <div id="file-list" class="file-list hidden"></div>
+
+        <!-- Dynamic Tool Options -->
+        <div id="tool-options" class="tool-options hidden"></div>
+
+        <!-- Result Box -->
+        <div id="result-box" class="result-box hidden">
+          <div class="result-info">
+            <span class="result-label">KONVERSI SELESAI</span>
+            <p class="result-stats" id="result-stats"></p>
+          </div>
+          <a id="download-btn" class="btn-primary" href="#" download>UNDUH HASIL</a>
+        </div>
+
+        <!-- Error Box -->
+        <div id="error-box" class="error-box hidden"></div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="reset-btn" class="btn-secondary">RESET</button>
+        <button id="convert-btn" class="btn-primary" disabled>PROSES SEKARANG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Branding & Windows Start Menu Modal -->
+  <div id="branding-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="branding-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge">PENGATURAN PERMANEN</span>
+          <h2>Branding &amp; Start Menu</h2>
+          <p>Ubah nama aplikasi &amp; logo secara permanen di laptop ini (tersimpan di %APPDATA%).</p>
+        </div>
+        <button id="branding-close" class="close-btn" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="option-row">
+          <div class="option-label"><span>Nama Aplikasi</span></div>
+          <input type="text" id="brand-name-input" class="option-input" maxlength="40" placeholder="Contoh: CONVERTER SAYA" />
+        </div>
+
+        <div class="option-row">
+          <div class="option-label"><span>Subjudul</span></div>
+          <input type="text" id="brand-sub-input" class="option-input" maxlength="80" placeholder="Contoh: 100% OFFLINE CONVERTER" />
+        </div>
+
+        <div class="option-row">
+          <div class="option-label"><span>Logo Baru (PNG / JPG / WebP)</span></div>
+          <div style="display:flex; align-items:center; gap:14px;">
+            <img id="brand-preview-img" src="/api/branding/logo" alt="Preview" class="brand-logo" />
+            <input type="file" id="brand-logo-input" accept="image/png,image/jpeg,image/webp" class="option-input" />
+          </div>
+        </div>
+
+        <div id="branding-status" class="result-box hidden">
+          <div class="result-info">
+            <span class="result-label">STATUS</span>
+            <p class="result-stats" id="branding-status-text"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between; flex-wrap: wrap;">
+        <button id="branding-reset-btn" class="btn-secondary">RESET DEFAULT</button>
+        <div style="display:flex; gap:10px; flex-wrap: wrap;">
+          <button id="branding-shortcut-btn" class="btn-secondary">PASANG KE START MENU</button>
+          <button id="branding-save-btn" class="btn-primary">SIMPAN PERMANEN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
