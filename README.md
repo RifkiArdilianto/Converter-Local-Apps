@@ -28,7 +28,7 @@ Aplikasi konverter dokumen dan foto **100% lokal & offline** untuk Windows (berj
 
 ## Cara Pakai untuk User Biasa (Non-IT / Tanpa Python)
 
-1. Unduh file **`ARDTZYY-Converter.exe`** dari halaman **Releases** (atau folder `dist/`).
+1. Unduh file **`ARDTZYY-Converter.exe`** dari halaman **Releases** https://github.com/RifkiArdilianto/Converter-Local-Apps/releases/tag/v1.0.0 (atau folder `dist/`).
 2. Jalankan file `.exe` tersebut (tunggu 3–5 detik hingga browser otomatis terbuka).
 3. **Ganti Nama, Logo & Pasang ke Start Menu Windows:**
    - Klik ikon **`✎`** di sebelah nama aplikasi pada bagian atas halaman.
